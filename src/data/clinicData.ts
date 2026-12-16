@@ -10,8 +10,8 @@ import type {
 export const CLINIC_CONTACT = {
   doctorName: 'Dra. Vanessa Paixão',
   specialtyLine:
-    'Odontologia Cirúrgica, Reabilitação Oral, Harmonização Orofacial e Otoplastia',
-  croBadge: 'CRO Ativo · Implantodontia, Próteses, HOF e Otoplastia',
+    'Odontologia Cirúrgica, Reabilitação Oral, Harmonização Orofacial e Otomodelação',
+  croBadge: 'CRO Ativo · Implantodontia, Próteses, HOF e Otomodelação',
   address: 'SEU ENDEREÇO AQUI',
   phoneDisplay: '(00) 00000-0000',
   phoneHref: 'tel:+5500000000000',
@@ -137,15 +137,15 @@ export const SERVICES: ServiceItem[] = [
     iconName: 'sun',
   },
   {
-    id: 'otoplastia',
+    id: 'otomodelacao',
     number: '07',
-    title: 'Otoplastia Estética e Funcional',
+    title: 'Otomodelação Estética',
     category: 'implantes-cirurgias',
-    categoryLabel: 'Estética Facial e Cirurgia',
+    categoryLabel: 'Estética Facial e Remodelagem',
     summary:
-      'Procedimento corretivo de precisão para reposicionamento, simetria e remodelagem das orelhas, promovendo equilíbrio harmônico ao contorno facial.',
+      'Técnica minimamente invasiva para reposicionamento, simetria e remodelagem das orelhas sem cortes cirúrgicos extensos, promovendo equilíbrio harmônico à face.',
     clinicalDetail:
-      'Realizada com técnica ambulatorial minimamente invasiva sob anestesia local, suturas internas discretas e acompanhamento pós-operatório individualizado.',
+      'Realizada em consultório sob anestesia local com pontos internos de sustentação discretos, retorno breve às atividades e acompanhamento individualizado.',
     indication: 'Orelhas proeminentes · Assimetrias auriculares · Contorno facial harmônico',
     iconName: 'ear',
   },

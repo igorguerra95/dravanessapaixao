@@ -308,7 +308,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
             </h2>
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-muted-ink">
               Conteúdos técnicos elaborados pela Dra. Vanessa Paixão sobre
-              implantodontia, reabilitação protética, otoplastia e harmonização
+              implantodontia, reabilitação protética, otomodelação e harmonização
               orofacial.
             </p>
           </div>
@@ -723,7 +723,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                     required
                     value={formTitle}
                     onChange={(e) => setFormTitle(e.target.value)}
-                    placeholder="Ex.: Cuidados essenciais no pós-operatório de otoplastia"
+                    placeholder="Ex.: Cuidados essenciais após a otomodelação estética"
                     className="mt-1.5 h-11 w-full rounded-lg border border-hairline bg-canvas px-3.5 text-sm text-ink focus:border-[hsl(var(--gold))] focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold))]/20"
                   />
                 </div>
@@ -742,7 +742,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                       required
                       value={formCategory}
                       onChange={(e) => setFormCategory(e.target.value)}
-                      placeholder="Ex.: Implantodontia, Otoplastia, HOF"
+                      placeholder="Ex.: Implantodontia, Otomodelação, HOF"
                       className="mt-1.5 h-11 w-full rounded-lg border border-hairline bg-canvas px-3.5 text-sm text-ink focus:border-[hsl(var(--gold))] focus:bg-surface focus:outline-none focus:ring-2 focus:ring-[hsl(var(--gold))]/20"
                     />
                   </div>
