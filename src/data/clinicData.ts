@@ -1,4 +1,5 @@
 import type {
+  ArticleItem,
   MetricItem,
   QualificationItem,
   ServiceCategory,
@@ -199,3 +200,46 @@ export const TESTIMONIALS: TestimonialItem[] = [
       'Buscava controle para o bruxismo sem perder a naturalidade das expressões. O planejamento foi extremamente criterioso, ético e com acompanhamento próximo.',
   },
 ];
+
+export const DEFAULT_ARTICLES: ArticleItem[] = [
+  {
+    id: 'art-proteses-ceramicas-oclusao',
+    title: 'Próteses em Cerâmica Pura e Estabilidade Oclusal a Longo Prazo',
+    category: 'Prótese Dentária',
+    summary:
+      'A escolha adequada entre dissilicato de lítio e zircônia garante resistência mastigatória, adaptação gengival saudável e mimetismo óptico do esmalte.',
+    content:
+      'Uma reabilitação protética bem-sucedida exige muito mais do que cor agradável: demanda equilíbrio oclusal, vedamento marginal preciso e compatibilidade biológica com os tecidos periodontais ou peri-implantares.\n\nAs cerâmicas livres de metal — como o dissilicato de lítio e a zircônia multicamadas — oferecem propriedades ópticas que reproduzem a fluorescência e a opalescência do dente natural, aliadas a elevada resistência à fratura.\n\nCom o auxílio do fluxo digital por escaneamento intraoral, alcançamos coroas e protocolos fixos com ajuste confortável, preservando a longevidade das articulações temporomandibulares.',
+    readTime: '4 min de leitura',
+    publishedAt: '2026-12-06T09:15:00.000Z',
+    updatedAt: '2026-12-06T09:15:00.000Z',
+    author: 'Dra. Vanessa Paixão',
+  },
+  {
+    id: 'art-harmonizacao-orofacial-anatomia',
+    title: 'Harmonização Orofacial Conservadora: Equilíbrio sem Exageros',
+    category: 'Harmonização Orofacial',
+    summary:
+      'Entenda por que o respeito às proporções anatômicas individuais é fundamental para alcançar rejuvenescimento facial natural e conforto funcional.',
+    content:
+      'A harmonização orofacial nasceu da compreensão de que o sorriso não existe isolado do restante da face. Lábios, musculatura mastigatória, suporte malar e contorno mandibular atuam em conjunto na expressão e na função oral.\n\nProtocolos atuais priorizam intervenções graduais e reversíveis, utilizando bioestimuladores de colágeno, ácido hialurônico de reologia específica e toxina botulínica tanto para fins estéticos quanto terapêuticos — como no controle do bruxismo e da hipertrofia massetérica.\n\nO critério clínico mais importante continua sendo a moderação: preservar a identidade facial do paciente, evitando volumes artificiais e garantindo naturalidade em repouso e em movimento.',
+    readTime: '5 min de leitura',
+    publishedAt: '2026-11-28T14:30:00.000Z',
+    updatedAt: '2026-11-28T14:30:00.000Z',
+    author: 'Dra. Vanessa Paixão',
+  },
+  {
+    id: 'art-implante-guiado-3d',
+    title: 'Cirurgia Guiada por Computador: O Novo Padrão em Implantodontia',
+    category: 'Implantodontia',
+    summary:
+      'Como o planejamento tomográfico 3D elimina incisões extensas, aumenta a precisão do posicionamento do implante e favorece uma recuperação mais serena.',
+    content:
+      'A evolução da implantodontia contemporânea permitiu substituir abordagens cirúrgicas exploratórias por protocolos digitais altamente previsíveis. Antes mesmo de o paciente entrar em sala operatória, exames de tomografia computadorizada de feixe cônico e escaneamento intraoral são sobrepostos em ambiente tridimensional.\n\nA partir dessa fusão digital, desenha-se um guia cirúrgico personalizado que transfere com precisão milimétrica a angulação, a profundidade e a posição ideal de cada implante, respeitando estruturas anatômicas nobres e o volume ósseo disponível.\n\nNa prática clínica, o benefício direto traduz-se em cirurgias menos invasivas, menor edema pós-operatório e possibilidade de reabilitação protética com carga imediata em casos criteriosamente selecionados.',
+    readTime: '4 min de leitura',
+    publishedAt: '2026-11-18T10:00:00.000Z',
+    updatedAt: '2026-11-18T10:00:00.000Z',
+    author: 'Dra. Vanessa Paixão',
+  },
+];
+

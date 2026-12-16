@@ -13,6 +13,7 @@ import {
   Trash2,
   X,
 } from 'lucide-react';
+import { DEFAULT_ARTICLES } from '../data/clinicData';
 import type { ArticleItem } from '../types';
 
 interface ArticlesSectionProps {
@@ -39,9 +40,8 @@ function formatDatePtBr(isoString: string): string {
 export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
   onContactClick,
 }) => {
-  const [articles, setArticles] = useState<ArticleItem[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [articles, setArticles] = useState<ArticleItem[]>(DEFAULT_ARTICLES);
+  const [syncError, setSyncError] = useState<string | null>(null);
 
   // Token mantido exclusivamente em memória (nunca em localStorage/sessionStorage)
   const [authToken, setAuthToken] = useState<string | null>(null);
@@ -70,29 +70,36 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
   // Confirmação inline de exclusão (sem window.confirm)
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
 
-  const fetchArticles = useCallback(async () => {
+  const fetchArticles = useCallback(async (retryAttempt = 0): Promise<void> => {
     try {
-      setLoading(true);
-      setLoadError(null);
-      const response = await fetch('/api/articles');
-      if (!response.ok) {
-        throw new Error('Não foi possível carregar os artigos no momento.');
+      const response = await fetch('./api/articles', {
+        headers: { Accept: 'application/json' },
+      });
+      const contentType = response.headers.get('content-type') || '';
+      if (!response.ok || !contentType.includes('application/json')) {
+        if (retryAttempt < 1) {
+          setTimeout(() => {
+            void fetchArticles(retryAttempt + 1);
+          }, 700);
+        }
+        return;
       }
       const data = (await response.json()) as { articles?: ArticleItem[] };
-      setArticles(Array.isArray(data.articles) ? data.articles : []);
-    } catch (err) {
-      setLoadError(
-        err instanceof Error
-          ? err.message
-          : 'Erro ao carregar os artigos publicados.'
-      );
-    } finally {
-      setLoading(false);
+      if (Array.isArray(data.articles)) {
+        setArticles(data.articles);
+        setSyncError(null);
+      }
+    } catch {
+      if (retryAttempt < 1) {
+        setTimeout(() => {
+          void fetchArticles(retryAttempt + 1);
+        }, 700);
+      }
     }
   }, []);
 
   useEffect(() => {
-    fetchArticles();
+    void fetchArticles();
   }, [fetchArticles]);
 
   const openAuthModal = async () => {
@@ -100,13 +107,18 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
     setLoginPass('');
     setAuthModalOpen(true);
     try {
-      const res = await fetch('/api/auth/status');
-      if (res.ok) {
+      const res = await fetch('./api/auth/status', {
+        headers: { Accept: 'application/json' },
+      });
+      const contentType = res.headers.get('content-type') || '';
+      if (res.ok && contentType.includes('application/json')) {
         const status = (await res.json()) as AuthStatus;
         setAuthStatus(status);
+      } else {
+        setAuthStatus({ configured: false, source: 'unconfigured' });
       }
     } catch {
-      setAuthStatus({ configured: true, source: 'env' });
+      setAuthStatus({ configured: false, source: 'unconfigured' });
     }
   };
 
@@ -117,18 +129,29 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
 
     const endpoint =
       authStatus && !authStatus.configured
-        ? '/api/auth/claim'
-        : '/api/auth/login';
+        ? './api/auth/claim'
+        : './api/auth/login';
 
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
         body: JSON.stringify({
           username: loginUser.trim(),
           password: loginPass,
         }),
       });
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setAuthError(
+          'Serviço editorial indisponível neste modo de visualização.'
+        );
+        return;
+      }
 
       const data = (await response.json()) as {
         token?: string;
@@ -192,13 +215,14 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
     setEditorError(null);
 
     try {
-      const url = editingId ? `/api/articles/${editingId}` : '/api/articles';
+      const url = editingId ? `./api/articles/${editingId}` : './api/articles';
       const method = editingId ? 'PUT' : 'POST';
 
       const response = await fetch(url, {
         method,
         headers: {
           'Content-Type': 'application/json',
+          Accept: 'application/json',
           Authorization: `Bearer ${authToken}`,
         },
         body: JSON.stringify({
@@ -210,17 +234,23 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
         }),
       });
 
-      const data = (await response.json()) as {
-        article?: ArticleItem;
-        error?: string;
-      };
-
       if (response.status === 401) {
         handleLogout();
         setAuthError('Sessão expirada. Faça login novamente.');
         setAuthModalOpen(true);
         return;
       }
+
+      const contentType = response.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setEditorError('Resposta inválida do servidor ao salvar artigo.');
+        return;
+      }
+
+      const data = (await response.json()) as {
+        article?: ArticleItem;
+        error?: string;
+      };
 
       if (!response.ok || !data.article) {
         setEditorError(data.error || 'Não foi possível salvar o artigo.');
@@ -239,7 +269,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
   const handleDeleteArticle = async (id: string) => {
     if (!authToken) return;
     try {
-      const response = await fetch(`/api/articles/${id}`, {
+      const response = await fetch(`./api/articles/${id}`, {
         method: 'DELETE',
         headers: {
           Authorization: `Bearer ${authToken}`,
@@ -257,7 +287,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
         }
       }
     } catch {
-      // Silencioso; mantém estado atual se falhar rede
+      setSyncError('Não foi possível excluir o artigo no momento.');
     }
   };
 
@@ -268,13 +298,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6 lg:px-8">
         {/* Cabeçalho da Seção */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.65, ease: 'easeOut' }}
-          className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between"
-        >
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold tracking-[0.08em] uppercase text-gold-ink">
               Artigos e Publicações
@@ -327,38 +351,17 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
               </button>
             )}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Estado de Carregamento / Erro / Lista */}
-        {loading ? (
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-            {[1, 2, 3].map((slot) => (
-              <div
-                key={slot}
-                className="h-64 rounded-xl border border-hairline bg-surface p-7 animate-pulse"
-              >
-                <div className="h-3 w-36 rounded bg-surface-subtle" />
-                <div className="mt-5 h-6 w-4/5 rounded bg-surface-subtle" />
-                <div className="mt-3 h-4 w-full rounded bg-surface-subtle" />
-                <div className="mt-2 h-4 w-2/3 rounded bg-surface-subtle" />
-              </div>
-            ))}
+        {syncError && (
+          <div className="mt-6 rounded-xl border border-hairline bg-surface p-4 text-xs text-[hsl(var(--error))] flex items-center gap-2">
+            <AlertCircle className="h-4 w-4 shrink-0" />
+            <span>{syncError}</span>
           </div>
-        ) : loadError ? (
-          <div className="mt-10 rounded-xl border border-hairline bg-surface p-6 text-sm text-[hsl(var(--error))] flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2.5">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{loadError}</span>
-            </div>
-            <button
-              type="button"
-              onClick={fetchArticles}
-              className="rounded-lg border border-hairline px-3.5 py-1.5 text-xs font-semibold text-ink hover:bg-surface-subtle cursor-pointer"
-            >
-              Tentar novamente
-            </button>
-          </div>
-        ) : articles.length === 0 ? (
+        )}
+
+        {/* Lista de Artigos (sempre visível imediatamente) */}
+        {articles.length === 0 ? (
           <div className="mt-10 rounded-xl border border-hairline bg-surface p-10 text-center">
             <p className="text-sm font-semibold text-ink">
               Nenhum artigo publicado no momento.
@@ -380,16 +383,8 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
               const isFullWidthTail =
                 articles.length % 3 === 1 && idx === articles.length - 1;
               return (
-                <motion.article
+                <article
                   key={article.id}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{
-                    duration: 0.6,
-                    delay: Math.min(idx * 0.06, 0.24),
-                    ease: 'easeOut',
-                  }}
                   className={`group flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-1 hover:border-gold-hairline hover:shadow-card-elegant ${
                     isFullWidthTail ? 'md:col-span-2 lg:col-span-3' : ''
                   }`}
@@ -463,7 +458,7 @@ export const ArticlesSection: React.FC<ArticlesSectionProps> = ({
                       </div>
                     )}
                   </div>
-                </motion.article>
+                </article>
               );
             })}
           </div>

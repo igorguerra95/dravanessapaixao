@@ -163,12 +163,11 @@ export const ServicesSection: React.FC<ServicesSectionProps> = ({
             return (
               <motion.article
                 key={service.id}
-                initial={{ opacity: 0, y: 16 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{
-                  duration: 0.6,
-                  delay: Math.min(index * 0.06, 0.24),
+                  duration: 0.35,
+                  delay: Math.min(index * 0.04, 0.16),
                   ease: 'easeOut',
                 }}
                 className={`group flex flex-col justify-between rounded-xl border border-hairline bg-surface p-6 sm:p-7 shadow-card-subtle transition-all duration-200 hover:-translate-y-1 hover:border-gold-hairline hover:shadow-card-elegant ${
