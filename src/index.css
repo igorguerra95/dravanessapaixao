@@ -1,0 +1,171 @@
+@import "tailwindcss";
+
+:root {
+  /* Paleta Institucional: Branco / Branco Gelo (#F8FAFC) + Dourado Premium (#D4AF37) */
+  --canvas: 210 40% 98%;
+  --surface: 0 0% 100%;
+  --surface-subtle: 210 33% 96%;
+  --surface-elevated: 0 0% 100%;
+
+  --foreground: 222 47% 11%;
+  --foreground-muted: 215 19% 35%;
+  --foreground-subtle: 215 16% 47%;
+
+  --gold: 46 65% 52%;
+  --gold-light: 46 65% 95%;
+  --gold-ink: 42 74% 31%;
+  --gold-border: 46 48% 70%;
+
+  --cta-bg: 46 65% 52%;
+  --cta-foreground: 222 47% 11%;
+
+  --obsidian: 222 47% 11%;
+  --obsidian-foreground: 210 40% 98%;
+
+  --border: 214 24% 89%;
+  --border-strong: 214 22% 80%;
+
+  --success: 152 60% 30%;
+  --success-bg: 150 45% 94%;
+  --error: 0 72% 44%;
+  --error-bg: 0 75% 96%;
+
+  /* Gradientes Claros e Sombras em Camadas */
+  --gradient-canvas:
+    radial-gradient(ellipse 70% 42% at 15% 0%, hsla(46, 65%, 52%, 0.08) 0%, transparent 65%),
+    linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 40% 98%) 100%);
+  --gradient-gold: linear-gradient(135deg, hsl(46 72% 58%) 0%, hsl(43 68% 47%) 100%);
+  --gradient-gold-soft: linear-gradient(135deg, hsla(46, 65%, 52%, 0.14) 0%, hsla(46, 65%, 52%, 0.04) 100%);
+  --gradient-obsidian: linear-gradient(145deg, hsl(222 47% 12%) 0%, hsl(222 42% 17%) 100%);
+
+  --shadow-hairline: 0 1px 2px 0 hsla(222, 47%, 11%, 0.04);
+  --shadow-card: 0 8px 24px -6px hsla(222, 47%, 11%, 0.06), 0 2px 6px -2px hsla(222, 47%, 11%, 0.03);
+  --shadow-elevated: 0 20px 44px -12px hsla(222, 47%, 11%, 0.10), 0 6px 16px -4px hsla(46, 65%, 45%, 0.08);
+  --shadow-gold: 0 10px 26px -6px hsla(46, 65%, 45%, 0.30);
+}
+
+@layer base {
+  html {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: hsl(var(--canvas));
+    color: hsl(var(--foreground));
+    color-scheme: light;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background: var(--gradient-canvas);
+    color: hsl(var(--foreground));
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: hsla(46, 65%, 52%, 0.25);
+    color: hsl(var(--foreground));
+  }
+}
+
+/* Utilitários semânticos */
+.bg-canvas {
+  background-color: hsl(var(--canvas));
+}
+.bg-surface {
+  background-color: hsl(var(--surface));
+}
+.bg-surface-subtle {
+  background-color: hsl(var(--surface-subtle));
+}
+.bg-obsidian {
+  background: var(--gradient-obsidian);
+}
+.bg-gold-soft {
+  background: var(--gradient-gold-soft);
+}
+.bg-gold-gradient,
+.bg-cta {
+  background: var(--gradient-gold);
+}
+
+.text-ink {
+  color: hsl(var(--foreground));
+}
+.text-muted-ink {
+  color: hsl(var(--foreground-muted));
+}
+.text-subtle-ink {
+  color: hsl(var(--foreground-subtle));
+}
+.text-gold-ink {
+  color: hsl(var(--gold-ink));
+}
+.text-gold-accent {
+  color: hsl(var(--gold));
+}
+.text-obsidian-ink {
+  color: hsl(var(--obsidian-foreground));
+}
+.text-cta-ink {
+  color: hsl(var(--cta-foreground));
+}
+
+.border-hairline {
+  border-color: hsl(var(--border));
+}
+.border-hairline-strong {
+  border-color: hsl(var(--border-strong));
+}
+.border-gold-hairline {
+  border-color: hsl(var(--gold-border));
+}
+
+.shadow-card-subtle {
+  box-shadow: var(--shadow-hairline);
+}
+.shadow-card-elegant {
+  box-shadow: var(--shadow-card);
+}
+.shadow-card-elevated {
+  box-shadow: var(--shadow-elevated);
+}
+.shadow-gold-glow {
+  box-shadow: var(--shadow-gold);
+}
+
+.tabular-figures {
+  font-variant-numeric: tabular-nums;
+}
+
+.bg-grain-subtle {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.02'/%3E%3C/svg%3E");
+}
+
+@keyframes whatsapp-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.38);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-ring {
+  animation: whatsapp-ring 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-whatsapp-ring {
+    animation: none;
+  }
+}
